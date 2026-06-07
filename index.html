@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>PixelForge</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:white;text-align:center}
+.product{margin:10px;padding:10px;background:#1e293b;border-radius:10px}
+button{margin-top:20px;padding:10px;background:#38bdf8;border:none;cursor:pointer}
+</style>
+</head>
+<body>
+
+<h1>🎮 PixelForge</h1>
+<p>📞 +420 000 000 000</p>
+
+<div id="produkty"></div>
+
+<h3>Kusy: <span id="kusy">0</span></h3>
+<h3>Cena: <span id="cena">0</span> Kč</h3>
+
+<button onclick="odeslat()">ODESLAT OBJEDNÁVKU</button>
+
+<script>
+const produkty=[
+{nazev:"RGB Klávesnice",cena:1200},
+{nazev:"Herní myš",cena:800},
+{nazev:"LED pásek",cena:300},
+{nazev:"Pixel Art Panel",cena:1500},
+{nazev:"Gaming sluchátka",cena:1000}
+];
+
+let kosik=[];
+
+produkty.forEach((p,i)=>{
+kosik[i]=0;
+document.getElementById("produkty").innerHTML+=`
+<div class="product">
+${p.nazev} (${p.cena} Kč)
+<input type="number" min="0" value="0" onchange="zmena(${i},this.value)">
+</div>`;
+});
+
+function zmena(i,val){
+kosik[i]=parseInt(val)||0;
+let cena=0,kusy=0;
+kosik.forEach((k,j)=>{
+kusy+=k;
+cena+=k*produkty[j].cena;
+});
+document.getElementById("kusy").innerText=kusy;
+document.getElementById("cena").innerText=cena;
+}
+
+function odeslat(){
+let kusy=document.getElementById("kusy").innerText;
+let cena=document.getElementById("cena").innerText;
+if(kusy==0){alert("Nic nevybráno");return;}
+
+let zprava="Objednávka PixelForge\n\n";
+produkty.forEach((p,i)=>{
+if(kosik[i]>0){zprava+=p.nazev+": "+kosik[i]+" ks\n";}
+});
+zprava+="\nKusy: "+kusy+"\nCena: "+cena+" Kč\n\nKontakt: +420 000 000 000";
+
+window.location.href=
+"mailto:app@kostka-skola.cz?subject=Objednávka PixelForge&body="+encodeURIComponent(zprava);
+}
+</script>
+
+</body>
+</html>
